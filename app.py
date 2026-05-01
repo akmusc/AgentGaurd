@@ -137,7 +137,7 @@ def main() -> None:
             st.rerun()
 
         if guard.nodes:
-            st.graphviz_chart(render_graph(guard), use_container_width=True)
+            st.graphviz_chart(render_graph(guard), width="stretch")
         else:
             st.info("Submit a thought or action to start the path.")
 
