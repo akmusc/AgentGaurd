@@ -100,8 +100,36 @@ def main() -> None:
         value=2,
         help="Minimum number of times a state must appear before a detected cycle is treated as repetitive.",
     )
+    with st.sidebar.expander("Documentation"):
+        st.markdown(
+            """
+            This tool is a Middleware Optimizer for AI Agents.
+
+            - **Cycle Detection:** Prevents "infinite loops" in agent reasoning using graph theory.
+            - **Payload Optimization:** Reduces token costs by stripping metadata from API responses.
+            - **Traceability:** Provides a visual Graph of Thought for debugging.
+            """
+        )
+
+    with st.sidebar.expander("How to Use"):
+        st.markdown(
+            """
+            - Enter each agent thought or action in the main input area.
+            - Click **Submit** to add it to the logic path.
+            - Repeating a prior state creates an edge back to that state, making loops visible.
+            - Adjust the loop detection threshold to decide how many repeats count as a repetitive loop.
+            - Use **Clear Logic Path** when you want to start a fresh trace.
+            - Paste API JSON into **Payload Optimizer** and click **Minify Payload** to remove nulls, IDs, and timestamps.
+            """
+        )
 
     st.title(APP_TITLE)
+    st.markdown(
+        """
+        Example: submit `Plan task`, then `Call tool`, then `Plan task` again.
+        AgentGuard will draw the path and flag the repeated state as a potential reasoning loop.
+        """
+    )
 
     total_nodes, tokens_saved = st.columns(2)
     total_nodes.metric("Total Nodes", len(guard.state_history))
@@ -137,7 +165,7 @@ def main() -> None:
             st.rerun()
 
         if guard.nodes:
-            st.graphviz_chart(render_graph(guard), width="stretch")
+            st.graphviz_chart(render_graph(guard), use_container_width=True)
         else:
             st.info("Submit a thought or action to start the path.")
 
